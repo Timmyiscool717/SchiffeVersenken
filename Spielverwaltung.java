@@ -92,14 +92,16 @@ public class Spielverwaltung implements Netzwerk.Listener
                 }
                 if (endeX >= 10 || endeY >= 10) continue;
                 
-                boolean frei = true;
                 
-                if (eigenesFeld[y + laenge-1][x + laenge-1] != '.') {
+                
+                /**boolean frei = true;
+                for(int i = 0; i < laenge; i++) {
+                    if ((eigenesFeld[x + laenge-1][y]||eigenesFeld[x][y + laenge-1]) != '.') {
                         frei = false;
                         break;
                     }
                 
-                
+                }*/ 
             }
         
         }
