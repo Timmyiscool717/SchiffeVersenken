@@ -28,7 +28,8 @@ public class Karte extends JPanel
     {
         setBackground(Color.BLACK);
         //setPreferredSize(new Dimension(400,400));
-        setSize(new Dimension(400,400));
+        setMaximumSize(new Dimension(401,401));
+        setMinimumSize(new Dimension(400,400));
         gui = pGui;
         feind = pFeind;
         for (int i = 0; i < 10; i++){
