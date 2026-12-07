@@ -75,37 +75,7 @@ public class Spielverwaltung implements Netzwerk.Listener
         }
     }
     
-    public void schiffePlatzieren(int pPosX,int pPosY){
-        int[] laengen = {2, 2, 2, 2, 3, 3, 3, 4, 4, 5};
-        for (int laenge : laengen){
-            while(!gesetzt){
-                int x = pPosX;
-                int y = pPosY;
-                int endeY;
-                int endeX;
-                if(horizontal){
-                     endeX = x + (laenge-1);
-                     endeY = y;
-                }else{
-                     endeY = y + (laenge -1);
-                     endeX = x;
-                }
-                if (endeX >= 10 || endeY >= 10) continue;
-                
-                
-                
-                /**boolean frei = true;
-                for(int i = 0; i < laenge; i++) {
-                    if ((eigenesFeld[x + laenge-1][y]||eigenesFeld[x][y + laenge-1]) != '.') {
-                        frei = false;
-                        break;
-                    }
-                
-                }*/ 
-            }
-        
-        }
-    }
+    
     public void verbinde(boolean alsHost, String ip, int port) {
         Thread thread = new Thread(() -> {
             try {
