@@ -107,6 +107,7 @@ public class Spielverwaltung implements Netzwerk.Listener
     private void setStatus(String text) {
         if (statusLabel != null) {
             SwingUtilities.invokeLater(() -> statusLabel.setText(text));
+            System.out.println(text);
         }
     }
     @Override
