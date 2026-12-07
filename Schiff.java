@@ -4,7 +4,7 @@
  * 
  * @author (Ihr Name) 
  * @version (eine Versionsnummer oder ein Datum)
- */
+ 
 public class Schiff
 {
     // Instanzvariablen - ersetzen Sie das folgende Beispiel mit Ihren Variablen
@@ -16,7 +16,7 @@ public class Schiff
     /**private boolean [] teileGetroffen = new boolean [schiffLaenge[]];
     /**
      * Konstruktor für Objekte der Klasse Schiff
-     */
+     
     public Schiff(int pSchiffLaenge, int pPosX, int pPosY)
     {
         if (pSchiffLaenge >= 5 || pSchiffLaenge <=2){
@@ -69,4 +69,4 @@ public class Schiff
             versenkt = true;
         }
     }
-}
+}*/

@@ -172,4 +172,5 @@ public class Karte extends JPanel
         }
         return true;
     }
+    
 }

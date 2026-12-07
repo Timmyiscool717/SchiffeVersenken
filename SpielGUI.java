@@ -25,6 +25,8 @@ public class SpielGUI extends JFrame
     private Karte gegnerSpielplan = new Karte(this,true);
     private JPanel gegnerSeite = new JPanel();
     
+    private JLabel status;
+    
     private int anzahlSchiff2 = 4;
     private int anzahlSchiff3 = 3;
     private int anzahlSchiff4 = 2;
@@ -80,10 +82,12 @@ public class SpielGUI extends JFrame
         gegnerSeite.setLayout(new BorderLayout(30,30));
         JLabel titelGegnerSeite = new JLabel("gegnerischer Spielplan", SwingConstants.CENTER);
         titelGegnerSeite.setFont(new Font("Arial", Font.BOLD, 25));
+        status = new JLabel("Platziere Schiffe");
         
         gegnerSpielplan.klickbar(false);
         gegnerSeite.add(gegnerSpielplan,BorderLayout.CENTER);
         gegnerSeite.add(titelGegnerSeite, BorderLayout.NORTH);
+        gegnerSeite.add(status, BorderLayout.SOUTH);
         
         hauptPanel.add(eigeneSeite);
         hauptPanel.add(gegnerSeite);
@@ -151,5 +155,8 @@ public class SpielGUI extends JFrame
             drehen.setEnabled(false);
             eigenerSpielplan.klickbar(false);
         }
+    }
+    public void setNachricht(String pStatus){
+        status.setText(pStatus);
     }
 }

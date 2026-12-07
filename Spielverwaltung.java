@@ -19,7 +19,7 @@ public class Spielverwaltung implements Netzwerk.Listener
 {
     // Instanzvariablen - ersetzen Sie das folgende Beispiel mit Ihren Variablen
     private boolean host;
-    private Schiff [] schiffe = new Schiff[9];
+    //private Schiff [] schiffe = new Schiff[9];
     private Spieler spieler1,spieler2;
     private Spieler aktuellerSpieler;
     private boolean gesetzt;
@@ -33,6 +33,7 @@ public class Spielverwaltung implements Netzwerk.Listener
     private final char[][] eigenesFeld = new char[10][10];
     private final char[][] gegnerFeld = new char[10][10];
 
+    private SpielGUI gui;
     /**
      * Konstruktor für Objekte der Klasse Spielverwaltung
      */
@@ -47,7 +48,7 @@ public class Spielverwaltung implements Netzwerk.Listener
         gesetzt = false;
         horizontal = false;
         
-        SpielGUI gui = new SpielGUI();
+        gui = new SpielGUI();
     }
 
     public void spielerWechsel()
@@ -84,6 +85,7 @@ public class Spielverwaltung implements Netzwerk.Listener
 
                 if (alsHost) {
                     setStatus("Warte auf den zweiten Spieler auf Port " + port + " ...");
+                    System.out.println("Funktioniere!");
                     netzwerk1.start(port);
                 } else {
                     setStatus("Verbinde mit " + ip + ":" + port + " ...");
@@ -91,9 +93,11 @@ public class Spielverwaltung implements Netzwerk.Listener
                 }
                 setStatus("Verbunden. Warte auf Spielstart ...");
                 netzwerk1.send("READY");
+                System.out.println("Yippi");
             } catch (Exception e) {
                 SwingUtilities.invokeLater(() -> {
                     setStatus("Verbindung fehlgeschlagen.");
+                    System.out.println("Menno");
                     JOptionPane.showMessageDialog(frame,
                         "Verbindung konnte nicht hergestellt werden:\n" +
                         e.getMessage(),
@@ -103,10 +107,12 @@ public class Spielverwaltung implements Netzwerk.Listener
         }, "Netzwerk-Verbindung");
         thread.setDaemon(true);
         thread.start();
+        System.out.println("Juhu");
     }
     private void setStatus(String text) {
         if (statusLabel != null) {
             SwingUtilities.invokeLater(() -> statusLabel.setText(text));
+            gui.setNachricht(text);
             System.out.println(text);
         }
     }
@@ -135,6 +141,10 @@ public class Spielverwaltung implements Netzwerk.Listener
     }
     @Override
     public void nachrichtEmpfangen(String nachricht) {
-        //SwingUtilities.invokeLater(() -> verarbeiteNachricht(nachricht));
+        SwingUtilities.invokeLater(() -> verarbeiteNachricht(nachricht));
+        
+    }
+    public void verarbeiteNachricht(String nachricht){
+        
     }
 }
