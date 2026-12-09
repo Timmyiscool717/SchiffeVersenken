@@ -31,13 +31,17 @@ public class SpielGUI extends JFrame
     private int anzahlSchiff3 = 3;
     private int anzahlSchiff4 = 2;
     private int anzahlSchiff5 = 1;
+    
+    private Netzwerk netzwerk;
     //private BufferedImage spielbrettBild;
     //private ImageIcon spielbrettBild = new ImageIcon("beispiel_spielbrett_schiffeversenken.png");
     /**
      * Konstruktor für Objekte der Klasse SpielGUI
      */
-    public SpielGUI()
+    public SpielGUI(Netzwerk pNetzwerk)
     {
+        netzwerk = pNetzwerk;
+        
         fenster.add(hauptPanel);
         fenster.setTitle("Schiffe versenken");
         //fenster.setSize(1000, 900);
@@ -57,6 +61,8 @@ public class SpielGUI extends JFrame
         eigeneSeite.setLayout(new BorderLayout(30,30));
         JLabel titelEigeneSeite = new JLabel("eigener Spielplan", SwingConstants.CENTER);
         titelEigeneSeite.setFont(new Font("Arial", Font.BOLD, 25));
+        
+        eigenerSpielplan.klickbar(false);
         
         eigeneSeite.add(eigenerSpielplan,BorderLayout.CENTER);
         eigeneSeite.add(titelEigeneSeite, BorderLayout.NORTH);
@@ -154,9 +160,13 @@ public class SpielGUI extends JFrame
             drehen.setText("Fertig");
             drehen.setEnabled(false);
             eigenerSpielplan.klickbar(false);
+            netzwerk.send("Schiffe platziert");            
         }
     }
     public void setNachricht(String pStatus){
         status.setText(pStatus);
+    }
+    public void platzierenStarten(){
+        eigenerSpielplan.klickbar(true);
     }
 }
