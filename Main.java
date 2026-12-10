@@ -112,6 +112,6 @@ public class Main
         frame.dispose();
         
         Spielverwaltung spiel = new Spielverwaltung(host);
-        spiel.verbinde(host,ip,port);
+        //spiel.verbinde(host,ip,port);
     }
 }

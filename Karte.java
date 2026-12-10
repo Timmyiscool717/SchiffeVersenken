@@ -16,7 +16,7 @@ import java.awt.event.*;
 public class Karte extends JPanel
 {
     public boolean horizontal = true;
-    private JButton[][] spielfeld = new JButton[10][10]; 
+    public JButton[][] spielfeld = new JButton[10][10]; 
     public int schiffLaenge = 5;
     private SpielGUI gui;
     private char[][] schiffFeld = new char[10][10]; 
@@ -48,70 +48,72 @@ public class Karte extends JPanel
                 final int posY = y;
                 spielfeld[x][y].setVisible(true);
                 spielfeld[x][y].addActionListener(e-> spielfeldKlick(posX,posY));
-                
-                spielfeld[x][y].addMouseListener(new MouseAdapter() {
-                @Override
-                public void mouseEntered(MouseEvent e) {
-                    //System.out.println("Betrete Button" + posX + "|" + posY);
-                    ImageIcon schiff = new ImageIcon("Schiffteile/M.V.Schiff.png");
-                    final int x = posX;
-                    final int y = posY;
-                    if(horizontal && x+schiffLaenge-1 <= 9){
-                        if(feldEnabled(x,y,schiffLaenge, horizontal)){
-                            for(int i = 0; i < schiffLaenge; i++){
-                                if(i == 0){
-                                    schiff = new ImageIcon("Schiffteile/H.R.Schiff.png");
-                                }else if(i == schiffLaenge - 1){
-                                    schiff = new ImageIcon("Schiffteile/V.R.Schiff.png");
-                                }else{
-                                    schiff = new ImageIcon("Schiffteile/M.V.Schiff.png");
+                if(!feind){
+                    spielfeld[x][y].addMouseListener(new MouseAdapter() {
+                    @Override
+                    public void mouseEntered(MouseEvent e) {
+                        //System.out.println("Betrete Button" + posX + "|" + posY);
+                        ImageIcon schiff = new ImageIcon("Schiffteile/M.V.Schiff.png");
+                        final int x = posX;
+                        final int y = posY;
+                        if(horizontal && x+schiffLaenge-1 <= 9){
+                            if(feldEnabled(x,y,schiffLaenge, horizontal)){
+                                for(int i = 0; i < schiffLaenge; i++){
+                                    if(i == 0){
+                                        schiff = new ImageIcon("Schiffteile/H.R.Schiff.png");
+                                    }else if(i == schiffLaenge - 1){
+                                        schiff = new ImageIcon("Schiffteile/V.R.Schiff.png");
+                                    }else{
+                                        schiff = new ImageIcon("Schiffteile/M.V.Schiff.png");
+                                    }
+                                    spielfeld[x+i][y].setIcon(schiff);
                                 }
-                                spielfeld[x+i][y].setIcon(schiff);
                             }
                         }
-                    }
-                    if(!horizontal && y+schiffLaenge-1 <= 9){
-                        if(feldEnabled(x,y,schiffLaenge, horizontal)) {
-                            for(int i = 0; i < schiffLaenge; i++){
-                                if(i == 0){
-                                    schiff = new ImageIcon("Schiffteile/H.U.Schiff.png");
-                                }else if(i == schiffLaenge - 1){
-                                    schiff = new ImageIcon("Schiffteile/V.U.Schiff.png");
-                                }else{
-                                    schiff = new ImageIcon("Schiffteile/M.H.Schiff.png");
+                        if(!horizontal && y+schiffLaenge-1 <= 9){
+                            if(feldEnabled(x,y,schiffLaenge, horizontal)) {
+                                for(int i = 0; i < schiffLaenge; i++){
+                                    if(i == 0){
+                                        schiff = new ImageIcon("Schiffteile/H.U.Schiff.png");
+                                    }else if(i == schiffLaenge - 1){
+                                        schiff = new ImageIcon("Schiffteile/V.U.Schiff.png");
+                                    }else{
+                                        schiff = new ImageIcon("Schiffteile/M.H.Schiff.png");
+                                    }
+                                    spielfeld[x][y+i].setIcon(schiff);
                                 }
-                                spielfeld[x][y+i].setIcon(schiff);
                             }
                         }
+
+                        //spielfeld[x][y].setIcon(schiff);
                     }
 
-                    //spielfeld[x][y].setIcon(schiff);
-                }
-
-                @Override
-                public void mouseExited(MouseEvent e) {
-                    final int x = posX;
-                    final int y = posY;
-                    if(horizontal && x+schiffLaenge-1 <= 9){
-                        if(feldEnabled(x,y,schiffLaenge,horizontal)){
-                            for(int i = 0; i < schiffLaenge; i++){
-                                spielfeld[x+i][y].setIcon(null);
+                    @Override
+                    public void mouseExited(MouseEvent e) {
+                        final int x = posX;
+                        final int y = posY;
+                        if(horizontal && x+schiffLaenge-1 <= 9){
+                            if(feldEnabled(x,y,schiffLaenge,horizontal)){
+                                for(int i = 0; i < schiffLaenge; i++){
+                                    spielfeld[x+i][y].setIcon(null);
+                                }
                             }
-                        }
                         
-                    }   
-                    if(!horizontal && y+schiffLaenge-1 <= 9){
-                        if(feldEnabled(x,y,schiffLaenge,horizontal)){
-                            for(int i = 0; i < schiffLaenge; i++){
-                                spielfeld[x][y+i].setIcon(null);
+                        }   
+                        if(!horizontal && y+schiffLaenge-1 <= 9){
+                            if(feldEnabled(x,y,schiffLaenge,horizontal)){
+                                for(int i = 0; i < schiffLaenge; i++){
+                                    spielfeld[x][y+i].setIcon(null);
+                                }
                             }
                         }
-                    }
                     
-                    //spielfeld[x][y].setIcon(null);
-                    System.out.println("Verlasse Button" + posX + "|" + posY);
+                        //spielfeld[x][y].setIcon(null);
+                        System.out.println("Verlasse Button" + posX + "|" + posY);
+                    }
+                    });
                 }
-                });
+                
                 this.add(spielfeld[x][y]);
             }
         }
@@ -127,26 +129,33 @@ public class Karte extends JPanel
     
     public void spielfeldKlick(int pPosX, int pPosY){
         //System.out.println("Button" + pPosX + "|" + pPosY);
-        if(horizontal && pPosX+schiffLaenge-1 <= 9){
-            if(feldEnabled(pPosX,pPosY,schiffLaenge, horizontal)){
-                for(int i = 0; i < schiffLaenge; i++){
-                        spielfeld[pPosX+i][pPosY].setEnabled(false);
-                        spielfeld[pPosX+i][pPosY].setDisabledIcon(spielfeld[pPosX+i][pPosY].getIcon());
-                        schiffFeld[pPosX+i][pPosY] = 'S';
+        if(!feind){
+            if(horizontal && pPosX+schiffLaenge-1 <= 9){
+                if(feldEnabled(pPosX,pPosY,schiffLaenge, horizontal)){
+                    for(int i = 0; i < schiffLaenge; i++){
+                            spielfeld[pPosX+i][pPosY].setEnabled(false);
+                            spielfeld[pPosX+i][pPosY].setDisabledIcon(spielfeld[pPosX+i][pPosY].getIcon());
+                            schiffFeld[pPosX+i][pPosY] = 'S';
+                    }
+                    gui.schiffPlatziert(schiffLaenge);
                 }
-                gui.schiffPlatziert(schiffLaenge);
             }
-        }
-        if(!horizontal && pPosY+schiffLaenge-1 <= 9){
-            if(feldEnabled(pPosX,pPosY,schiffLaenge, horizontal)){
-                for(int i = 0; i < schiffLaenge; i++){
-                        spielfeld[pPosX][pPosY+i].setEnabled(false);
-                        spielfeld[pPosX][pPosY+i].setDisabledIcon(spielfeld[pPosX][pPosY+i].getIcon());
-                        schiffFeld[pPosX][pPosY+i] = 'S';
+            if(!horizontal && pPosY+schiffLaenge-1 <= 9){
+                if(feldEnabled(pPosX,pPosY,schiffLaenge, horizontal)){
+                    for(int i = 0; i < schiffLaenge; i++){
+                            spielfeld[pPosX][pPosY+i].setEnabled(false);
+                            spielfeld[pPosX][pPosY+i].setDisabledIcon(spielfeld[pPosX][pPosY+i].getIcon());
+                            schiffFeld[pPosX][pPosY+i] = 'S';
+                    }
+                    gui.schiffPlatziert(schiffLaenge);
                 }
-                gui.schiffPlatziert(schiffLaenge);
             }
+        }else{
+            spielfeld[pPosX][pPosY].setBackground(Color.GRAY);
+            spielfeld[pPosX][pPosY].setEnabled(false);
+            gui.netzwerk.send("Schuss|"+pPosX+pPosY);
         }
+        
         
         //spielfeld[pPosX][pPosY].setEnabled(false);
     }

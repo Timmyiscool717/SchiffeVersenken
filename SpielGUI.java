@@ -20,10 +20,13 @@ public class SpielGUI extends JFrame
     //private JLabel spielbrettAnzeige;
     private JPanel eigeneSeite = new JPanel();
     private JPanel buttons = new JPanel();
-    private JButton drehen, schiff2, schiff3, schiff4, schiff5 ;
-    private Karte eigenerSpielplan = new Karte(this,false);
-    private Karte gegnerSpielplan = new Karte(this,true);
+    public JButton drehen, schiff2, schiff3, schiff4, schiff5 ;
+    public Karte eigenerSpielplan = new Karte(this,false);
+    public Karte gegnerSpielplan = new Karte(this,true);
     private JPanel gegnerSeite = new JPanel();
+    private JPanel spielFortschritt = new JPanel();
+    private JLabel eigenerFortschritt = new JLabel("eigene versenkteSchiffe: ");
+    private JLabel gegnerFortschritt = new JLabel("versenke Schiff durch Gegner: ");
     
     private JLabel status;
     
@@ -32,7 +35,9 @@ public class SpielGUI extends JFrame
     private int anzahlSchiff4 = 2;
     private int anzahlSchiff5 = 1;
     
-    private Netzwerk netzwerk;
+    public Netzwerk netzwerk;
+    
+    public boolean gegnerPlatziert = true;
     //private BufferedImage spielbrettBild;
     //private ImageIcon spielbrettBild = new ImageIcon("beispiel_spielbrett_schiffeversenken.png");
     /**
@@ -57,6 +62,10 @@ public class SpielGUI extends JFrame
         
         hauptPanel.setLayout(new GridLayout(1,2,30,0));
         hauptPanel.setBorder(BorderFactory.createEmptyBorder(40,40,40,40));
+        
+        spielFortschritt.setLayout(new GridLayout(1,2,0,0));
+        spielFortschritt.add(eigenerFortschritt);
+        spielFortschritt.add(gegnerFortschritt);
         
         eigeneSeite.setLayout(new BorderLayout(30,30));
         JLabel titelEigeneSeite = new JLabel("eigener Spielplan", SwingConstants.CENTER);
@@ -97,6 +106,8 @@ public class SpielGUI extends JFrame
         
         hauptPanel.add(eigeneSeite);
         hauptPanel.add(gegnerSeite);
+        
+        fenster.pack();
     }
 
     /**
@@ -160,7 +171,10 @@ public class SpielGUI extends JFrame
             drehen.setText("Fertig");
             drehen.setEnabled(false);
             eigenerSpielplan.klickbar(false);
-            netzwerk.send("Schiffe platziert");            
+            //netzwerk.send("Schiffe platziert");
+            if(gegnerPlatziert){
+                starteSchiessen();
+            }
         }
     }
     public void setNachricht(String pStatus){
@@ -168,5 +182,16 @@ public class SpielGUI extends JFrame
     }
     public void platzierenStarten(){
         eigenerSpielplan.klickbar(true);
+    }
+    public void starteSchiessen(){
+        gegnerSpielplan.klickbar(true);
+        setNachricht("Versenke die Schiffe des Gegners!");
+        eigeneSeite.remove(drehen);
+        eigeneSeite.remove(schiff2);
+        eigeneSeite.remove(schiff3);
+        eigeneSeite.remove(schiff4);
+        eigeneSeite.remove(schiff5);
+        eigeneSeite.add(spielFortschritt,BorderLayout.SOUTH);
+        eigeneSeite.validate();
     }
 }

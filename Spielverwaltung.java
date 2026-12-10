@@ -34,6 +34,7 @@ public class Spielverwaltung implements Netzwerk.Listener
     private final char[][] gegnerFeld = new char[10][10];
 
     private SpielGUI gui;
+    private int treffer = 0;
     /**
      * Konstruktor für Objekte der Klasse Spielverwaltung
      */
@@ -49,6 +50,12 @@ public class Spielverwaltung implements Netzwerk.Listener
         horizontal = false;
         
         gui = new SpielGUI(netzwerk1);
+        
+        /** spielverwaltung.verbinde ist in Main ausgegraut für Tests,
+         * gegnerPLatziert in SpielGUI auf true für Tests
+         */
+        gui.eigenerSpielplan.klickbar(true);
+        setStatus("PLatziere deine Schiffe");
     }
 
     public void spielerWechsel()
@@ -142,13 +149,37 @@ public class Spielverwaltung implements Netzwerk.Listener
         
     }
     public void verarbeiteNachricht(String nachricht){
+        int x = 0;
+        int y = 0;
+        if(nachricht.charAt(6)== '|'){
+            x = Integer.parseInt(nachricht.substring(7,8));
+            y = Integer.parseInt(nachricht.substring(8,9));
+            nachricht = nachricht.substring(0,6);
+        }
         switch(nachricht){
             case "READY":
-                gui.platzierenStarten();
-                setStatus("PLatziere deine Schiffe");
+                gui.eigenerSpielplan.klickbar(true);
+                setStatus("Platziere deine Schiffe");
                 break;
             case "Schiffe platziert":
-                
+                gui.gegnerPlatziert = true;
+                if(gui.gegnerPlatziert && gui.drehen.getText() == "Fertig"){
+                    gui.starteSchiessen();
+                }
+                break;
+            case "Schuss":
+                if(gui.eigenerSpielplan.spielfeld[x][y].isEnabled()){
+                    netzwerk1.send("Erfolg|"+x+y);
+                }else{
+                    netzwerk1.send("Fehler|"+x+y);
+                }
+                break;
+            case "Erfolg":
+                gui.gegnerSpielplan.spielfeld[x][y].setBackground(Color.RED);
+                treffer += 1;
+                break;
+            case "Fehler":
+                gui.gegnerSpielplan.spielfeld[x][y].setBackground(Color.GRAY);
                 break;
         }
     }
