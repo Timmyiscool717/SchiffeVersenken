@@ -195,6 +195,7 @@ public class SpielGUI extends JFrame
         eigeneSeite.remove(schiff5);
         eigeneSeite.add(spielFortschritt,BorderLayout.SOUTH);
         eigeneSeite.validate();
+        
     }
     public void schuss(int x, int y){
         spiel.netzwerk1.send("Schuss|"+x+y);

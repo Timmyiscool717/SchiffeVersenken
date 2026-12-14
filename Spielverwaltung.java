@@ -35,6 +35,7 @@ public class Spielverwaltung implements Netzwerk.Listener
 
     private SpielGUI gui;
     private int treffer = 0;
+    
     /**
      * Konstruktor für Objekte der Klasse Spielverwaltung
      */
