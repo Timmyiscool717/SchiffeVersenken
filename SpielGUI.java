@@ -35,7 +35,7 @@ public class SpielGUI extends JFrame
     private int anzahlSchiff4 = 2;
     private int anzahlSchiff5 = 1;
     
-    public Netzwerk netzwerk;
+    public Spielverwaltung spiel;
     
     public boolean gegnerPlatziert = false;
     //private BufferedImage spielbrettBild;
@@ -43,9 +43,9 @@ public class SpielGUI extends JFrame
     /**
      * Konstruktor für Objekte der Klasse SpielGUI
      */
-    public SpielGUI(Netzwerk pNetzwerk)
+    public SpielGUI(Spielverwaltung pSpiel)
     {
-        netzwerk = pNetzwerk;
+        spiel = pSpiel;
         
         fenster.add(hauptPanel);
         fenster.setTitle("Schiffe versenken");
@@ -171,7 +171,9 @@ public class SpielGUI extends JFrame
             drehen.setText("Fertig");
             drehen.setEnabled(false);
             eigenerSpielplan.klickbar(false);
-            netzwerk.send("Schiffe platziert");
+            System.out.println("Schiffe Platziert");
+            spiel.netzwerk1.send("Schiffe platziert");
+            
             if(gegnerPlatziert){
                 starteSchiessen();
             }
@@ -193,5 +195,8 @@ public class SpielGUI extends JFrame
         eigeneSeite.remove(schiff5);
         eigeneSeite.add(spielFortschritt,BorderLayout.SOUTH);
         eigeneSeite.validate();
+    }
+    public void schuss(int x, int y){
+        spiel.netzwerk1.send("Schuss|"+x+y);
     }
 }

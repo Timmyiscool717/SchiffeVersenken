@@ -109,7 +109,7 @@ public class Karte extends JPanel
                         }
                     
                         //spielfeld[x][y].setIcon(null);
-                        System.out.println("Verlasse Button" + posX + "|" + posY);
+                        //System.out.println("Verlasse Button" + posX + "|" + posY);
                     }
                     });
                 }
@@ -153,7 +153,8 @@ public class Karte extends JPanel
         }else{
             spielfeld[pPosX][pPosY].setBackground(Color.GRAY);
             spielfeld[pPosX][pPosY].setEnabled(false);
-            gui.netzwerk.send("Schuss|"+pPosX+pPosY);
+            gui.schuss(pPosX,pPosY);
+            //gui.netzwerk.send("Schuss|"+pPosX+pPosY);
         }
         
         

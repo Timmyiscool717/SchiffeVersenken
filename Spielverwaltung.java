@@ -25,7 +25,7 @@ public class Spielverwaltung implements Netzwerk.Listener
     private boolean gesetzt;
     private boolean horizontal;
     
-    private Netzwerk netzwerk1;
+    public Netzwerk netzwerk1;
     private JFrame frame;
     private JLabel statusLabel;
     private boolean spielBeendet = false;
@@ -49,7 +49,7 @@ public class Spielverwaltung implements Netzwerk.Listener
         gesetzt = false;
         horizontal = false;
         
-        gui = new SpielGUI(netzwerk1);
+        gui = new SpielGUI(this);
         
         /** spielverwaltung.verbinde ist in Main ausgegraut für Tests,
          * gegnerPLatziert in SpielGUI auf true für Tests
@@ -151,15 +151,18 @@ public class Spielverwaltung implements Netzwerk.Listener
     public void verarbeiteNachricht(String nachricht){
         int x = 0;
         int y = 0;
-        if(nachricht.charAt(6)== '|'){
+        
+        /**if(nachricht.charAt(6)== '|'){
             x = Integer.parseInt(nachricht.substring(7,8));
             y = Integer.parseInt(nachricht.substring(8,9));
             nachricht = nachricht.substring(0,6);
-        }
+        }*/
+        System.out.println(nachricht);
         switch(nachricht){
             case "READY":
                 gui.eigenerSpielplan.klickbar(true);
                 setStatus("Platziere deine Schiffe");
+                System.out.println("nachricht");
                 break;
             case "Schiffe platziert":
                 gui.gegnerPlatziert = true;
