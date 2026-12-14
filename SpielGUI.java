@@ -37,7 +37,7 @@ public class SpielGUI extends JFrame
     
     public Netzwerk netzwerk;
     
-    public boolean gegnerPlatziert = true;
+    public boolean gegnerPlatziert = false;
     //private BufferedImage spielbrettBild;
     //private ImageIcon spielbrettBild = new ImageIcon("beispiel_spielbrett_schiffeversenken.png");
     /**
@@ -171,7 +171,7 @@ public class SpielGUI extends JFrame
             drehen.setText("Fertig");
             drehen.setEnabled(false);
             eigenerSpielplan.klickbar(false);
-            //netzwerk.send("Schiffe platziert");
+            netzwerk.send("Schiffe platziert");
             if(gegnerPlatziert){
                 starteSchiessen();
             }

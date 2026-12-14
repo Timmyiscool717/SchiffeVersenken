@@ -54,8 +54,8 @@ public class Spielverwaltung implements Netzwerk.Listener
         /** spielverwaltung.verbinde ist in Main ausgegraut für Tests,
          * gegnerPLatziert in SpielGUI auf true für Tests
          */
-        gui.eigenerSpielplan.klickbar(true);
-        setStatus("PLatziere deine Schiffe");
+        //gui.eigenerSpielplan.klickbar(true);
+        //setStatus("PLatziere deine Schiffe");
     }
 
     public void spielerWechsel()
