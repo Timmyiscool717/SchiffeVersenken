@@ -25,8 +25,8 @@ public class SpielGUI extends JFrame
     public Karte gegnerSpielplan = new Karte(this,true);
     private JPanel gegnerSeite = new JPanel();
     private JPanel spielFortschritt = new JPanel();
-    private JLabel eigenerFortschritt = new JLabel("eigene versenkteSchiffe: ");
-    private JLabel gegnerFortschritt = new JLabel("versenke Schiff durch Gegner: ");
+    public JLabel eigenerFortschritt = new JLabel("eigene versenkteSchiffe: 0/30");
+    public JLabel gegnerFortschritt = new JLabel("versenke Schiff durch Gegner: 0/30");
     
     private JLabel status;
     
@@ -188,13 +188,15 @@ public class SpielGUI extends JFrame
     public void starteSchiessen(){
         gegnerSpielplan.klickbar(true);
         setNachricht("Versenke die Schiffe des Gegners!");
-        eigeneSeite.remove(drehen);
+        /**eigeneSeite.remove(drehen);
         eigeneSeite.remove(schiff2);
         eigeneSeite.remove(schiff3);
         eigeneSeite.remove(schiff4);
-        eigeneSeite.remove(schiff5);
+        eigeneSeite.remove(schiff5);*/
+        eigeneSeite.remove(buttons);
         eigeneSeite.add(spielFortschritt,BorderLayout.SOUTH);
-        eigeneSeite.validate();
+        eigeneSeite.revalidate();
+        eigeneSeite.repaint();
         
     }
     public void schuss(int x, int y){

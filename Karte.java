@@ -21,6 +21,7 @@ public class Karte extends JPanel
     private SpielGUI gui;
     private char[][] schiffFeld = new char[10][10]; 
     private boolean feind;
+    public boolean amZug = false;
     /**
      * Konstruktor für Objekte der Klasse Karte
      */
@@ -151,9 +152,13 @@ public class Karte extends JPanel
                 }
             }
         }else{
-            spielfeld[pPosX][pPosY].setBackground(Color.GRAY);
-            spielfeld[pPosX][pPosY].setEnabled(false);
-            gui.schuss(pPosX,pPosY);
+            if(amZug){
+                spielfeld[pPosX][pPosY].setBackground(Color.GRAY);
+                spielfeld[pPosX][pPosY].setEnabled(false);
+                gui.schuss(pPosX,pPosY);
+                amZug = false;
+            }
+            
             //gui.netzwerk.send("Schuss|"+pPosX+pPosY);
         }
         

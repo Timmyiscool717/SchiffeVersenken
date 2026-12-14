@@ -34,7 +34,8 @@ public class Spielverwaltung implements Netzwerk.Listener
     private final char[][] gegnerFeld = new char[10][10];
 
     private SpielGUI gui;
-    private int treffer = 0;
+    private int eigeneTreffer = 0;
+    private int gegnerTreffer = 0;
     
     /**
      * Konstruktor für Objekte der Klasse Spielverwaltung
@@ -94,6 +95,7 @@ public class Spielverwaltung implements Netzwerk.Listener
                 if (alsHost) {
                     setStatus("Warte auf den zweiten Spieler auf Port " + port + " ...");
                     netzwerk1.start(port);
+                    gui.gegnerSpielplan.amZug = true;
                 } else {
                     setStatus("Verbinde mit " + ip + ":" + port + " ...");
                     netzwerk1.client(ip, port);
@@ -153,11 +155,11 @@ public class Spielverwaltung implements Netzwerk.Listener
         int x = 0;
         int y = 0;
         
-        /**if(nachricht.charAt(6)== '|'){
+        if(nachricht.length() > 6 && nachricht.charAt(6)== '|'){
             x = Integer.parseInt(nachricht.substring(7,8));
             y = Integer.parseInt(nachricht.substring(8,9));
             nachricht = nachricht.substring(0,6);
-        }*/
+        }
         System.out.println(nachricht);
         switch(nachricht){
             case "READY":
@@ -174,14 +176,17 @@ public class Spielverwaltung implements Netzwerk.Listener
             case "Schuss":
                 if(gui.eigenerSpielplan.spielfeld[x][y].isEnabled()){
                     netzwerk1.send("Erfolg|"+x+y);
+                    gui.gegnerFortschritt.setText("versenke Schiff durch Gegner: "+gegnerTreffer+"/30");
                 }else{
                     netzwerk1.send("Fehler|"+x+y);
                 }
+                gui.gegnerSpielplan.amZug = true;
                 break;
             case "Erfolg":
                 gui.gegnerSpielplan.spielfeld[x][y].setBackground(Color.RED);
-                treffer += 1;
-                if(treffer == 30){
+                eigeneTreffer += 1;
+                gui.eigenerFortschritt.setText("eigene versenkteSchiffe: "+eigeneTreffer+"/30");
+                if(eigeneTreffer == 30){
                     gui.gegnerSpielplan.setEnabled(false);
                     setStatus("Du hast gewonnen");
                     netzwerk1.send("Verloren");
