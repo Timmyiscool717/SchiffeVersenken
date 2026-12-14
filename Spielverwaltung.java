@@ -177,9 +177,20 @@ public class Spielverwaltung implements Netzwerk.Listener
             case "Erfolg":
                 gui.gegnerSpielplan.spielfeld[x][y].setBackground(Color.RED);
                 treffer += 1;
+                if(treffer == 30){
+                    gui.gegnerSpielplan.setEnabled(false);
+                    setStatus("Du hast gewonnen");
+                    netzwerk1.send("Verloren");
+                    netzwerk1.schliessen();
+                }
                 break;
             case "Fehler":
                 gui.gegnerSpielplan.spielfeld[x][y].setBackground(Color.GRAY);
+                break;
+            case "Verloren":
+                gui.gegnerSpielplan.setEnabled(false);
+                setStatus("Du hast verloren");
+                netzwerk1.schliessen();
                 break;
         }
     }
