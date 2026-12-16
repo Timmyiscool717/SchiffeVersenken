@@ -157,6 +157,7 @@ public class Karte extends JPanel
                 spielfeld[pPosX][pPosY].setEnabled(false);
                 gui.schuss(pPosX,pPosY);
                 amZug = false;
+                gui.setNachricht("Dein Gegner ist am Zug");
             }
             
             //gui.netzwerk.send("Schuss|"+pPosX+pPosY);

@@ -161,6 +161,7 @@ public class Spielverwaltung implements Netzwerk.Listener
             nachricht = nachricht.substring(0,6);
         }
         System.out.println(nachricht);
+        System.out.println(x+" " + y);
         switch(nachricht){
             case "READY":
                 gui.eigenerSpielplan.klickbar(true);
@@ -174,13 +175,18 @@ public class Spielverwaltung implements Netzwerk.Listener
                 }
                 break;
             case "Schuss":
-                if(gui.eigenerSpielplan.spielfeld[x][y].isEnabled()){
+                if(gui.eigenerSpielplan.spielfeld[x][y].getIcon()!= null){
                     netzwerk1.send("Erfolg|"+x+y);
+                    gegnerTreffer+=1;
                     gui.gegnerFortschritt.setText("versenke Schiff durch Gegner: "+gegnerTreffer+"/30");
+                    gui.eigenerSpielplan.spielfeld[x][y].setBackground(Color.RED);
                 }else{
                     netzwerk1.send("Fehler|"+x+y);
                 }
-                gui.gegnerSpielplan.amZug = true;
+                if(gegnerTreffer < 30){
+                    gui.gegnerSpielplan.amZug = true;
+                    setStatus("Versenke die Schiffe des Gegners! - Du bist am Zug");
+                }
                 break;
             case "Erfolg":
                 gui.gegnerSpielplan.spielfeld[x][y].setBackground(Color.RED);
@@ -190,7 +196,7 @@ public class Spielverwaltung implements Netzwerk.Listener
                     gui.gegnerSpielplan.setEnabled(false);
                     setStatus("Du hast gewonnen");
                     netzwerk1.send("Verloren");
-                    netzwerk1.schliessen();
+                    //netzwerk1.schliessen();
                 }
                 break;
             case "Fehler":
@@ -199,7 +205,7 @@ public class Spielverwaltung implements Netzwerk.Listener
             case "Verloren":
                 gui.gegnerSpielplan.setEnabled(false);
                 setStatus("Du hast verloren");
-                netzwerk1.schliessen();
+                //netzwerk1.schliessen();
                 break;
         }
     }
