@@ -18,6 +18,7 @@ public class Netzwerk
     private BufferedReader in;
     private Listener listener;
     private Thread anfangsThread;
+    public ServerSocket server;
     public void setListener(Listener listener){
         this.listener = listener;
     }
@@ -43,7 +44,7 @@ public class Netzwerk
      */
     public void start(int port) throws IOException
     {
-        ServerSocket server = new ServerSocket(port);
+        server = new ServerSocket(port);
         try {
             socket = server.accept();
         } finally{

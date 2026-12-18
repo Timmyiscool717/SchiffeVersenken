@@ -15,11 +15,12 @@ import java.io.File;
 public class SpielGUI extends JFrame
 {
     // Instanzvariablen - ersetzen Sie das folgende Beispiel mit Ihren Variablen
-    private JFrame fenster = new JFrame();
+    public JFrame fenster = new JFrame();
     private JPanel hauptPanel = new JPanel();
     //private JLabel spielbrettAnzeige;
     private JPanel eigeneSeite = new JPanel();
     private JPanel buttons = new JPanel();
+    public JPanel info = new JPanel();
     public JButton drehen, schiff2, schiff3, schiff4, schiff5 ;
     public Karte eigenerSpielplan = new Karte(this,false);
     public Karte gegnerSpielplan = new Karte(this,true);
@@ -29,6 +30,7 @@ public class SpielGUI extends JFrame
     public JLabel gegnerFortschritt = new JLabel("versenke Schiff durch Gegner: 0/30");
     
     private JLabel status;
+    public JButton menu = new JButton("zurück zum Menü");
     
     private int anzahlSchiff2 = 4;
     private int anzahlSchiff3 = 3;
@@ -38,6 +40,7 @@ public class SpielGUI extends JFrame
     public Spielverwaltung spiel;
     
     public boolean gegnerPlatziert = false;
+    public boolean bot;
     //private BufferedImage spielbrettBild;
     //private ImageIcon spielbrettBild = new ImageIcon("beispiel_spielbrett_schiffeversenken.png");
     /**
@@ -46,6 +49,7 @@ public class SpielGUI extends JFrame
     public SpielGUI(Spielverwaltung pSpiel)
     {
         spiel = pSpiel;
+        bot = spiel.bot;
         
         fenster.add(hauptPanel);
         fenster.setTitle("Schiffe versenken");
@@ -64,6 +68,8 @@ public class SpielGUI extends JFrame
         hauptPanel.setBorder(BorderFactory.createEmptyBorder(40,40,40,40));
         
         spielFortschritt.setLayout(new GridLayout(1,2,0,0));
+        eigenerFortschritt.setFont(new Font("Arial", Font.BOLD, 20));
+        gegnerFortschritt.setFont(new Font("Arial", Font.BOLD, 20));
         spielFortschritt.add(eigenerFortschritt);
         spielFortschritt.add(gegnerFortschritt);
         
@@ -98,11 +104,31 @@ public class SpielGUI extends JFrame
         JLabel titelGegnerSeite = new JLabel("gegnerischer Spielplan", SwingConstants.CENTER);
         titelGegnerSeite.setFont(new Font("Arial", Font.BOLD, 25));
         status = new JLabel("Platziere Schiffe");
+        status.setFont(new Font("Arial", Font.ITALIC, 20));
+        
+        info.setLayout(new GridBagLayout());
+        GridBagConstraints g = new GridBagConstraints();
+        //g.insets = new Insets(5,0,5,0);
+        
+        g.gridx = 0;
+        g.gridy = 0;
+        g.weightx = 1.0;
+        g.anchor = GridBagConstraints.WEST;
+        g.fill = GridBagConstraints.HORIZONTAL;
+        info.add(status,g);
+        
+        g.gridx = 1;
+        g.gridy = 0;
+        g.weightx = 0.0;
+        g.anchor = GridBagConstraints.EAST;
+        menu.addActionListener(e-> spiel.fensterSchliessen());
+        info.add(menu,g);
+        
         
         gegnerSpielplan.klickbar(false);
         gegnerSeite.add(gegnerSpielplan,BorderLayout.CENTER);
         gegnerSeite.add(titelGegnerSeite, BorderLayout.NORTH);
-        gegnerSeite.add(status, BorderLayout.SOUTH);
+        gegnerSeite.add(info, BorderLayout.SOUTH);
         
         hauptPanel.add(eigeneSeite);
         hauptPanel.add(gegnerSeite);
@@ -171,8 +197,13 @@ public class SpielGUI extends JFrame
             drehen.setText("Fertig");
             drehen.setEnabled(false);
             eigenerSpielplan.klickbar(false);
-            System.out.println("Schiffe Platziert");
-            spiel.netzwerk1.send("Schiffe platziert");
+            //System.out.println("Schiffe Platziert");
+            if(!bot){
+                spiel.netzwerk1.send("Schiffe platziert");
+            }else{
+                gegnerPlatziert = true;
+            }
+            
             
             if(gegnerPlatziert){
                 starteSchiessen();
@@ -201,5 +232,8 @@ public class SpielGUI extends JFrame
     }
     public void schuss(int x, int y){
         spiel.netzwerk1.send("Schuss|"+x+y);
+    }
+    public void botSchiessen(int x, int y){
+        spiel.botSchiessen(x,y);
     }
 }

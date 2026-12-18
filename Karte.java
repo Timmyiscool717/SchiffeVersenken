@@ -155,9 +155,15 @@ public class Karte extends JPanel
             if(amZug){
                 spielfeld[pPosX][pPosY].setBackground(Color.GRAY);
                 spielfeld[pPosX][pPosY].setEnabled(false);
-                gui.schuss(pPosX,pPosY);
-                amZug = false;
-                gui.setNachricht("Dein Gegner ist am Zug");
+                
+                if(!gui.bot){
+                    gui.schuss(pPosX,pPosY);
+                    amZug = false;
+                    gui.setNachricht("Dein Gegner ist am Zug");
+                }
+                else{
+                    gui.botSchiessen(pPosX,pPosY);
+                }
             }
             
             //gui.netzwerk.send("Schuss|"+pPosX+pPosY);

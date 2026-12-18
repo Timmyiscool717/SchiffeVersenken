@@ -21,8 +21,10 @@ public class Main
     private JTextField portField;
     private JRadioButton hostButton;
     private JRadioButton clientButton;
+    private JRadioButton botButton;
     private String bColor = "#9b9b9b";
-    
+    private JTextField ipText;
+    private JTextField portText;
 
     public static void main (String[] args){
         SwingUtilities.invokeLater(() -> new Main().Startfenster());
@@ -35,7 +37,7 @@ public class Main
      * @param  y    ein Beispielparameter für eine Methode
      * @return        die Summe aus x und y
      */
-    private void  Startfenster(){
+    public void  Startfenster(){
         frame = new JFrame("Schiffe Versenken");
         frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         frame.setSize(800, 400);
@@ -59,15 +61,31 @@ public class Main
         
         hostButton = new JRadioButton("Spiel hosten", true);
         clientButton = new JRadioButton("Beitreten");
+        botButton = new JRadioButton("Gegen Bot");
         ButtonGroup group = new ButtonGroup();
         group.add(hostButton);
         group.add(clientButton);
+        group.add(botButton);
         c.gridx = 0;c.gridy = 0;
         center.add(hostButton, c);
         c.gridx = 1;
         center.add(clientButton, c);
+        c.gridx = 2;
+        center.add(botButton,c);
         
         c.gridx = 0; c.gridy = 1;
+        JPanel netzwerk = new JPanel(new GridLayout(2,2,10,10));
+        JLabel ipLabel = new JLabel("IP-Adresse des Hosts:");
+        netzwerk.add(ipLabel);
+        ipText = new JTextField("192.168.1.1",15);
+        netzwerk.add(ipText);
+        JLabel portLabel = new JLabel("Port:");
+        netzwerk.add(portLabel);
+        portText = new JTextField("8080", 8);
+        netzwerk.add(portText);
+        center.add(netzwerk,c);
+        
+        /**c.gridx = 0; c.gridy = 1;
         center.add(new JLabel("IP-Addresse des Hosts:"),c);
         ipField = new JTextField("192.168.1.1",15);
         c.gridx = 1;
@@ -77,7 +95,7 @@ public class Main
         center.add(new JLabel("Port:"), c);
         portField = new JTextField("8080", 8);
         c.gridx = 1;
-        center.add(portField, c);
+        center.add(portField, c);*/
         
         root.add(center, BorderLayout.CENTER);
         
@@ -88,9 +106,15 @@ public class Main
         bottom.add(start);
         root.add(bottom, BorderLayout.SOUTH);
         
-        hostButton.addActionListener(e -> ipField.setEnabled(false));
+        /**hostButton.addActionListener(e -> ipField.setEnabled(false));
         clientButton.addActionListener(e -> ipField.setEnabled(true));
-        ipField.setEnabled(false);
+        botButton.addActionListener(e -> ipField.setEnabled(false));
+        ipField.setEnabled(false);*/
+        
+        hostButton.addActionListener(e -> ipText.setEnabled(false));
+        clientButton.addActionListener(e -> ipText.setEnabled(true));
+        botButton.addActionListener(e -> ipText.setEnabled(false));
+        ipText.setEnabled(false);
         
         
         frame.setContentPane(root);
@@ -98,8 +122,9 @@ public class Main
     }
     private void starten(){
         int port;
+        // portField zu portText umgeaendert
         try {
-            port = Integer.parseInt(portField.getText().trim());
+            port = Integer.parseInt(portText.getText().trim());
             if (port < 1 || port > 65535) throw new NumberFormatException();
         } catch (NumberFormatException ex) {
             JOptionPane.showMessageDialog(frame,
@@ -107,11 +132,14 @@ public class Main
             return;
         }
         boolean host = hostButton. isSelected();
-        String ip = ipField.getText().trim();
+        boolean bot = botButton.isSelected();
+        String ip = ipText.getText().trim();
         
         frame.dispose();
         
-        Spielverwaltung spiel = new Spielverwaltung(host);
-        spiel.verbinde(host,ip,port);
+        Spielverwaltung spiel = new Spielverwaltung(host, bot);
+        if(!bot){
+            spiel.verbinde(host,ip,port);
+        }
     }
 }
