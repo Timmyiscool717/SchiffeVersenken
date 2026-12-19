@@ -28,7 +28,7 @@ public class Karte extends JPanel
     public Karte(SpielGUI pGui, boolean pFeind)
     {
         setBackground(Color.BLACK);
-        //setPreferredSize(new Dimension(400,400));
+        setPreferredSize(new Dimension(400,400));
         setMaximumSize(new Dimension(401,401));
         setMinimumSize(new Dimension(400,400));
         gui = pGui;

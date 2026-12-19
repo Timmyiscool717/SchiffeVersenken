@@ -302,7 +302,7 @@ public class Spielverwaltung implements Netzwerk.Listener
             }while(gui.eigenerSpielplan.spielfeld[schussX][schussY].getBackground() != Color.WHITE);
             if(gui.eigenerSpielplan.spielfeld[schussX][schussY].getIcon()!= null){
                 gegnerTreffer +=1;
-                gui.gegnerFortschritt.setText("versenke Schiff durch Gegner: "+gegnerTreffer+"/30");
+                gui.gegnerFortschritt.setText("versenkte Schiffe durch Gegner: "+gegnerTreffer+"/30");
                 gui.eigenerSpielplan.spielfeld[schussX][schussY].setBackground(Color.RED);
                 if(gegnerTreffer >= 30){
                     gui.gegnerSpielplan.setEnabled(false);

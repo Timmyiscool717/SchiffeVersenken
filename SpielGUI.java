@@ -5,7 +5,7 @@ import java.awt.image.BufferedImage;
 import javax.imageio.ImageIO;
 import java.io.IOException;
 import java.io.File;
-
+//232, 193, 114
 /**
  * Beschreiben Sie hier die Klasse SpielGUI.
  * 
@@ -16,7 +16,9 @@ public class SpielGUI extends JFrame
 {
     // Instanzvariablen - ersetzen Sie das folgende Beispiel mit Ihren Variablen
     public JFrame fenster = new JFrame();
-    private JPanel hauptPanel = new JPanel();
+    //private JPanel hauptPanel = new JPanel();
+    private ImageIcon pergament = new ImageIcon("pergament.png");
+    private HintergrundBild hauptPanel = new HintergrundBild(pergament);
     //private JLabel spielbrettAnzeige;
     private JPanel eigeneSeite = new JPanel();
     private JPanel buttons = new JPanel();
@@ -24,10 +26,11 @@ public class SpielGUI extends JFrame
     public JButton drehen, schiff2, schiff3, schiff4, schiff5 ;
     public Karte eigenerSpielplan = new Karte(this,false);
     public Karte gegnerSpielplan = new Karte(this,true);
+    private JPanel eigenerPlanPanel = new JPanel();
     private JPanel gegnerSeite = new JPanel();
     private JPanel spielFortschritt = new JPanel();
-    public JLabel eigenerFortschritt = new JLabel("eigene versenkteSchiffe: 0/30");
-    public JLabel gegnerFortschritt = new JLabel("versenke Schiff durch Gegner: 0/30");
+    public JLabel eigenerFortschritt = new JLabel("eigene versenkte Schiffe: 0/30");
+    public JLabel gegnerFortschritt = new JLabel("versenkte Schiffe durch Gegner: 0/30");
     
     private JLabel status;
     public JButton menu = new JButton("zurück zum Menü");
@@ -54,7 +57,7 @@ public class SpielGUI extends JFrame
         fenster.add(hauptPanel);
         fenster.setTitle("Schiffe versenken");
         //fenster.setSize(1000, 900);
-        fenster.setMinimumSize(new Dimension(1500, 1000));
+        fenster.setMinimumSize(new Dimension(1600, 1000));
         //fenster.setMinimumSize(new Dimension(900, 700));
         fenster.setBackground(Color.BLUE);
         fenster.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
@@ -65,15 +68,19 @@ public class SpielGUI extends JFrame
         fenster.setVisible(true);
         
         hauptPanel.setLayout(new GridLayout(1,2,30,0));
-        hauptPanel.setBorder(BorderFactory.createEmptyBorder(40,40,40,40));
+        hauptPanel.setBorder(BorderFactory.createEmptyBorder(70,90,70,90));
+        //hauptPanel.setBackground(new Color(237, 200, 126));
+        hauptPanel.setBackground(new Color(102,56,30));
         
         spielFortschritt.setLayout(new GridLayout(1,2,0,0));
-        eigenerFortschritt.setFont(new Font("Arial", Font.BOLD, 20));
-        gegnerFortschritt.setFont(new Font("Arial", Font.BOLD, 20));
+        spielFortschritt.setOpaque(false);
+        eigenerFortschritt.setFont(new Font("Arial", Font.ITALIC, 20));
+        gegnerFortschritt.setFont(new Font("Arial", Font.ITALIC, 20));
         spielFortschritt.add(eigenerFortschritt);
         spielFortschritt.add(gegnerFortschritt);
         
         eigeneSeite.setLayout(new BorderLayout(30,30));
+        eigeneSeite.setOpaque(false);
         JLabel titelEigeneSeite = new JLabel("eigener Spielplan", SwingConstants.CENTER);
         titelEigeneSeite.setFont(new Font("Arial", Font.BOLD, 25));
         
@@ -83,30 +90,51 @@ public class SpielGUI extends JFrame
         eigeneSeite.add(titelEigeneSeite, BorderLayout.NORTH);
         
         buttons.setLayout(new GridLayout(1,5,10,0));
+        buttons.setOpaque(false);
+        
         drehen = new JButton("Horizontal");
         drehen.addActionListener(e-> drehenKlick());
+        drehen.setBackground(Color.BLACK);
+        drehen.setForeground(Color.WHITE);
         buttons.add(drehen);
+        
         schiff2 = new JButton("2er Schiff (4)");
         schiff2.addActionListener(e-> schiffLaengeKlick(2));
+        schiff2.setBackground(Color.BLACK);
+        schiff2.setForeground(Color.WHITE);
         buttons.add(schiff2);
+        
         schiff3 = new JButton("3er Schiff (3)");
         schiff3.addActionListener(e-> schiffLaengeKlick(3));
+        schiff3.setBackground(Color.BLACK);
+        schiff3.setForeground(Color.WHITE);
         buttons.add(schiff3);
+        
         schiff4 = new JButton("4er Schiff (2)");
         schiff4.addActionListener(e-> schiffLaengeKlick(4));
+        schiff4.setBackground(Color.BLACK);
+        schiff4.setForeground(Color.WHITE);
         buttons.add(schiff4);
+        
         schiff5 = new JButton("5er Schiff (1)");
         schiff5.addActionListener(e-> schiffLaengeKlick(5));
+        schiff5.setBackground(Color.BLACK);
+        schiff5.setForeground(Color.WHITE);
         buttons.add(schiff5);
+        
         eigeneSeite.add(buttons,BorderLayout.SOUTH);        
         
         gegnerSeite.setLayout(new BorderLayout(30,30));
+        gegnerSeite.setOpaque(false);
         JLabel titelGegnerSeite = new JLabel("gegnerischer Spielplan", SwingConstants.CENTER);
         titelGegnerSeite.setFont(new Font("Arial", Font.BOLD, 25));
+        titelGegnerSeite.setOpaque(false);
         status = new JLabel("Platziere Schiffe");
+        status.setOpaque(false);
         status.setFont(new Font("Arial", Font.ITALIC, 20));
         
         info.setLayout(new GridBagLayout());
+        info.setOpaque(false);
         GridBagConstraints g = new GridBagConstraints();
         //g.insets = new Insets(5,0,5,0);
         
@@ -122,6 +150,8 @@ public class SpielGUI extends JFrame
         g.weightx = 0.0;
         g.anchor = GridBagConstraints.EAST;
         menu.addActionListener(e-> spiel.fensterSchliessen());
+        menu.setBackground(Color.BLACK);
+        menu.setForeground(Color.WHITE);
         info.add(menu,g);
         
         
