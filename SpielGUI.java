@@ -72,12 +72,25 @@ public class SpielGUI extends JFrame
         //hauptPanel.setBackground(new Color(237, 200, 126));
         hauptPanel.setBackground(new Color(102,56,30));
         
-        spielFortschritt.setLayout(new GridLayout(1,2,0,0));
+        //spielFortschritt.setLayout(new GridLayout(1,2,0,0));
         spielFortschritt.setOpaque(false);
+        
+        spielFortschritt.setLayout(new GridBagLayout());
+        GridBagConstraints f = new GridBagConstraints();
+        
+        f.gridx = 0;
+        f.gridy = 0;
+        f.weightx = 1.0;
+        f.anchor = GridBagConstraints.WEST;
+        f.fill = GridBagConstraints.HORIZONTAL;
         eigenerFortschritt.setFont(new Font("Arial", Font.ITALIC, 20));
+        spielFortschritt.add(eigenerFortschritt,f);
+        
+        f.gridx = 1;
+        f.anchor = GridBagConstraints.EAST;
+        f.weightx = 0.0;
         gegnerFortschritt.setFont(new Font("Arial", Font.ITALIC, 20));
-        spielFortschritt.add(eigenerFortschritt);
-        spielFortschritt.add(gegnerFortschritt);
+        spielFortschritt.add(gegnerFortschritt,f);
         
         eigeneSeite.setLayout(new BorderLayout(30,30));
         eigeneSeite.setOpaque(false);

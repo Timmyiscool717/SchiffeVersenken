@@ -242,6 +242,7 @@ public class Spielverwaltung implements Netzwerk.Listener
                 if(eigeneTreffer == 30){
                     gui.gegnerSpielplan.setEnabled(false);
                     setStatus("Du hast gewonnen");
+                    spielende(true);
                     netzwerk1.send("Verloren");
                     //netzwerk1.schliessen();
                 }
@@ -252,6 +253,7 @@ public class Spielverwaltung implements Netzwerk.Listener
             case "Verloren":
                 gui.gegnerSpielplan.setEnabled(false);
                 setStatus("Du hast verloren");
+                spielende(false);
                 //netzwerk1.schliessen();
                 break;
         }
