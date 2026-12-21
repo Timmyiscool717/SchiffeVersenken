@@ -242,12 +242,13 @@ public class Spielverwaltung implements Netzwerk.Listener
                 gui.gegnerSpielplan.spielfeld[x][y].setBackground(Color.RED);
                 eigeneTreffer += 1;
                 gui.eigenerFortschritt.setText("eigene versenkteSchiffe: "+eigeneTreffer+"/30");
+                gui.gegnerSpielplan.amZug = true;
                 if(eigeneTreffer == 30){
                     gui.gegnerSpielplan.setEnabled(false);
                     setStatus("Du hast gewonnen");
                     netzwerk1.send("Verloren");
                     spielende(true);
-                    gui.gegnerSpielplan.amZug = true;
+                    
                     //netzwerk1.schliessen();
                 }
                 break;
