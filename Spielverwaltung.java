@@ -226,13 +226,16 @@ public class Spielverwaltung implements Netzwerk.Listener
                     gegnerTreffer+=1;
                     gui.gegnerFortschritt.setText("versenkte Schiff durch Gegner: "+gegnerTreffer+"/30");
                     gui.eigenerSpielplan.spielfeld[x][y].setBackground(Color.RED);
+                    if(gegnerTreffer < 30){
+                        setStatus("Versenke die Schiffe des Gegners! - Du bist am Zug");
+                    }
                 }else{
                     netzwerk1.send("Fehler|"+x+y);
                     gui.eigenerSpielplan.spielfeld[x][y].setBackground(Color.GRAY);
-                }
-                if(gegnerTreffer < 30){
-                    gui.gegnerSpielplan.amZug = true;
-                    setStatus("Versenke die Schiffe des Gegners! - Du bist am Zug");
+                    if(gegnerTreffer < 30){
+                        gui.gegnerSpielplan.amZug = true;
+                        setStatus("Versenke die Schiffe des Gegners! - Du bist am Zug");
+                    }
                 }
                 break;
             case "Erfolg":
@@ -287,35 +290,40 @@ public class Spielverwaltung implements Netzwerk.Listener
             eigeneTreffer += 1;
             gui.eigenerFortschritt.setText("eigene versenkteSchiffe: "+eigeneTreffer+"/30");
             gui.gegnerSpielplan.spielfeld[x][y].setBackground(Color.RED);
-            
-        }
-        if(eigeneTreffer >= 30){
-            gui.gegnerSpielplan.setEnabled(false);
-            setStatus("Du hast gewonnen");
-            gui.gegnerSpielplan.amZug = false;
-            spielende(true);
+            if(eigeneTreffer >= 30){
+                gui.gegnerSpielplan.setEnabled(false);
+                setStatus("Du hast gewonnen");
+                gui.gegnerSpielplan.amZug = false;
+                spielende(true);
+            }
         }
         else{
-            int schussX;
-            int schussY;
-            do {
-                schussX = (int) (Math.random() * 10);
-                schussY = (int) (Math.random() * 10);
-            }while(gui.eigenerSpielplan.spielfeld[schussX][schussY].getBackground() != Color.WHITE);
-            if(gui.eigenerSpielplan.spielfeld[schussX][schussY].getIcon()!= null){
-                gegnerTreffer +=1;
-                gui.gegnerFortschritt.setText("versenkte Schiffe durch Gegner: "+gegnerTreffer+"/30");
-                gui.eigenerSpielplan.spielfeld[schussX][schussY].setBackground(Color.RED);
-                if(gegnerTreffer >= 30){
-                    gui.gegnerSpielplan.setEnabled(false);
-                    setStatus("Du hast verloren");
-                    gui.gegnerSpielplan.amZug = false;
-                    spielende(false);
-                }
+            botTreffen();
+        }
+    }
+    public void botTreffen(){
+        int schussX;
+        int schussY;
+        do {
+            schussX = (int) (Math.random() * 10);
+            schussY = (int) (Math.random() * 10);
+         }while(gui.eigenerSpielplan.spielfeld[schussX][schussY].getBackground() != Color.WHITE);
+        if(gui.eigenerSpielplan.spielfeld[schussX][schussY].getIcon()!= null){
+            gegnerTreffer +=1;
+            gui.gegnerFortschritt.setText("versenkte Schiffe durch Gegner: "+gegnerTreffer+"/30");
+            gui.eigenerSpielplan.spielfeld[schussX][schussY].setBackground(Color.RED);
+            if(gegnerTreffer >= 30){
+                gui.gegnerSpielplan.setEnabled(false);
+                setStatus("Du hast verloren");
+                gui.gegnerSpielplan.amZug = false;
+                spielende(false);
             }
             else{
-                gui.eigenerSpielplan.spielfeld[schussX][schussY].setBackground(Color.GRAY);
+                botTreffen();
             }
+        }
+        else{
+            gui.eigenerSpielplan.spielfeld[schussX][schussY].setBackground(Color.GRAY);
         }
     }
     public void spielende(boolean gewonnen){

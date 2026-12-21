@@ -29,11 +29,11 @@ public class SpielGUI extends JFrame
     private JPanel eigenerPlanPanel = new JPanel();
     private JPanel gegnerSeite = new JPanel();
     private JPanel spielFortschritt = new JPanel();
-    public JLabel eigenerFortschritt = new JLabel("eigene versenkte Schiffe: 0/30");
-    public JLabel gegnerFortschritt = new JLabel("versenkte Schiffe durch Gegner: 0/30");
+    public JLabel eigenerFortschritt = new JLabel("Treffer auf Gegner: 0/30");
+    public JLabel gegnerFortschritt = new JLabel("Treffer auf deine Schiffe: 0/30");
     
     private JLabel status;
-    public JButton menu = new JButton("zurück zum Menü");
+    public JButton menu = new JButton("Zurück zum Menü");
     
     private int anzahlSchiff2 = 4;
     private int anzahlSchiff3 = 3;

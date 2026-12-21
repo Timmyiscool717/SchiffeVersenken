@@ -46,7 +46,7 @@ public class Main
         frame.setSize(1000, 800);
         frame.setLocationRelativeTo(null);
         frame.setBackground(Color.RED);
-        ImageIcon icon = new ImageIcon("bild1s2.png");
+        ImageIcon icon = new ImageIcon("bild_verschaerft.png");
         seekarte = new ImageIcon("seekarte.png");
         
         /**JPanel root = new JPanel(new BorderLayout(10, 10));
