@@ -247,6 +247,7 @@ public class Spielverwaltung implements Netzwerk.Listener
                     setStatus("Du hast gewonnen");
                     netzwerk1.send("Verloren");
                     spielende(true);
+                    gui.gegnerSpielplan.amZug = true;
                     //netzwerk1.schliessen();
                 }
                 break;
