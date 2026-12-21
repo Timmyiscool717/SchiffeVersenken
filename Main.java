@@ -49,13 +49,7 @@ public class Main
         ImageIcon icon = new ImageIcon("bild_verschaerft.png");
         seekarte = new ImageIcon("seekarte.png");
         
-        /**JPanel root = new JPanel(new BorderLayout(10, 10));
-        root.setBorder(BorderFactory.createEmptyBorder(20,20,20,20));
-        JLabel title = new JLabel(icon);
-        title.setSize(5,5);
-        root.add(title, BorderLayout.NORTH);*/
         
-        //HintergrundBild root = new JPanel(new GridLayout(3,1,20,20));
         HintergrundBild root = new HintergrundBild(seekarte);
         root.setLayout(new GridLayout(3,1,20,20));
         root.setBackground(new Color(102,56,30));
@@ -69,7 +63,6 @@ public class Main
         center.setOpaque(false);
         GridBagConstraints c = new GridBagConstraints();
         c.insets = new Insets(15, 15, 15, 15);
-        //c.anchor = GridBagConstraints.WEST; 
         
         hostButton = new JRadioButton("Spiel hosten", true);
         hostButton.setFont(new Font("Arial", Font.BOLD, 30));
@@ -108,27 +101,14 @@ public class Main
         portText = new JTextField("8080", 8);
         netzwerk.add(portText);
         c.gridx = 1; c.gridy = 1;
-        //c.gridwidth = 3;
         center.add(netzwerk,c);
         
-        /**c.gridx = 0; c.gridy = 1;
-        center.add(new JLabel("IP-Addresse des Hosts:"),c);
-        ipField = new JTextField("192.168.1.1",15);
-        c.gridx = 1;
-        center.add(ipField, c );
         
-        c.gridx = 0; c.gridy = 2;
-        center.add(new JLabel("Port:"), c);
-        portField = new JTextField("8080", 8);
-        c.gridx = 1;
-        center.add(portField, c);*/
         
-        //root.add(center, BorderLayout.CENTER);
         root.add(center);
         
         JButton start = new JButton("Starten");
         start.addActionListener(e -> starten());
-        //start.setSize(50,20);
         start.setFont(new Font("Arial",Font.BOLD,20));
         start.setBackground(Color.BLACK);
         start.setForeground(Color.WHITE);
@@ -137,20 +117,13 @@ public class Main
         bottom.setOpaque(false);
         bottom.add(start);
         root.add(bottom);
-        //root.add(bottom, BorderLayout.SOUTH);
         
-        /**hostButton.addActionListener(e -> ipField.setEnabled(false));
-        clientButton.addActionListener(e -> ipField.setEnabled(true));
-        botButton.addActionListener(e -> ipField.setEnabled(false));
-        ipField.setEnabled(false);*/
         
         hostButton.addActionListener(e -> interfaceSwitch(1));
         clientButton.addActionListener(e -> interfaceSwitch(2));
         botButton.addActionListener(e -> interfaceSwitch(3));
         ipText.setEnabled(false);
         
-        
-        //frame.setContentPane(root);
         frame.add(root);
         frame.setVisible(true);
     }

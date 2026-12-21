@@ -21,9 +21,6 @@ public class Spielverwaltung implements Netzwerk.Listener
     private boolean host;
     public boolean bot;
     //private Schiff [] schiffe = new Schiff[9];
-    private Spieler spieler1,spieler2;
-    private Spieler aktuellerSpieler;
-    private boolean gesetzt;
     private boolean horizontal;
     
     public Netzwerk netzwerk1;
@@ -31,8 +28,6 @@ public class Spielverwaltung implements Netzwerk.Listener
     private JLabel statusLabel;
     private boolean spielBeendet = false;
     
-    private final char[][] eigenesFeld = new char[10][10];
-    private final char[][] gegnerFeld = new char[10][10];
     private char[][] botFeld = new char[10][10];
     private int [] schiffe = {2,2,2,2,3,3,3,4,4,5};
     
@@ -47,11 +42,6 @@ public class Spielverwaltung implements Netzwerk.Listener
     {
         this.host = host;
         this.bot = bot;
-        
-        spieler1 = new Spieler();
-        spieler2 = new Spieler();
-        aktuellerSpieler = spieler1;
-        gesetzt = false;
         horizontal = false;
         
         gui = new SpielGUI(this);
@@ -104,32 +94,6 @@ public class Spielverwaltung implements Netzwerk.Listener
         //gui.eigenerSpielplan.klickbar(true);
         //setStatus("PLatziere deine Schiffe");
     }
-
-    public void spielerWechsel()
-    {
-        
-        if (aktuellerSpieler == spieler1)
-        {
-            spieler1 = aktuellerSpieler;
-            aktuellerSpieler = spieler2;
-        } else
-        {
-            spieler2 = aktuellerSpieler;
-            aktuellerSpieler = spieler1;
-        }
-    }
-    
-    public Spieler nichtAktuellerSpieler()
-    {
-        if (aktuellerSpieler == spieler1)
-        {
-            return spieler2;
-        } else
-        {
-            return spieler1;
-        }
-    }
-    
     
     public void verbinde(boolean alsHost, String ip, int port) {
         Thread thread = new Thread(() -> {
